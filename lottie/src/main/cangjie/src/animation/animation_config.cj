@@ -107,7 +107,7 @@ public class AnimationConfig {
     public var isNetwork: Bool = false
 
 
-    var context: Option<AbilityContext> = None
+    var context: Option<LottieContext> = None
 
     public init(
         uri!: String = "",
@@ -123,7 +123,9 @@ public class AnimationConfig {
         path!: String = "",
         pathSourceFrom!: Int8 = 1,
         animationData!: AnimationData = AnimationData(isNull: true),
-        context!: Option<AbilityContext> = None
+        context!: Option<LottieContext> = None,
+        width!: Int64 = 0,
+        height!: Int64 = 0
     ){
         this.uri = uri
         this.isNetwork = isNetwork
@@ -142,6 +144,9 @@ public class AnimationConfig {
 
         this.animationData = animationData
         this.context = context
+
+        this.rendererSettings.width = width
+        this.rendererSettings.height = height
     }
 
 }

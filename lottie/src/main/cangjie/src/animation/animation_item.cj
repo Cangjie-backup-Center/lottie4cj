@@ -67,7 +67,7 @@ public class AnimationItem <: BaseEvent {
     public var markers: Array<MarkerData> = Array<MarkerData>()
 
     public var drawnFrameEvent: BMEnterFrameEvent
-    public var context: Option<AbilityContext> = None
+    public var context: Option<LottieContext> = None
 
     public var packageName: String = ""
     public var contentMode: String = ""
@@ -353,7 +353,7 @@ public class AnimationItem <: BaseEvent {
 
     }
     
-    public func loadNetworkResource(uri: String, isNetwork: Bool, acontext: Option<AbilityContext>) {
+    public func loadNetworkResource(uri: String, isNetwork: Bool, acontext: Option<LottieContext>) {
         let resultDir: JsonFilesDir = createFilesDir(uri, acontext)
         if (isNetwork) {
             func inside(jsonData: AnimationData, isNetLoad: Bool): Unit {

@@ -303,7 +303,7 @@ public func isCacheExist(url: String, readPath: String): FilePathObject {
 
 //改为并发异步调用 ???
 // 下载图片至files
-public func downLoadImg(lottieData: AnimationData, context: Option<AbilityContext>): ArrayList<Future<Unit>> {
+public func downLoadImg(lottieData: AnimationData, context: Option<LottieContext>): ArrayList<Future<Unit>> {
     let imgRouterFilesDir: String = createImageFilesDir(context)
     let downloadTasks: ArrayList<Future<Unit>> = ArrayList<Future<Unit>>(lottieData.assets.size)
     for (i in 0..lottieData.assets.size){
@@ -321,8 +321,8 @@ public func downLoadImg(lottieData: AnimationData, context: Option<AbilityContex
                     gauge: true
                 )
 
-                let stageContext = getStageContext(context.getOrThrow())
-                let downloadTask = create(stageContext, downloadConfig)
+//                let stageContext = getStageContext(context.getOrThrow())
+                let downloadTask = create(context.getOrThrow().stageContext, downloadConfig)
                 func completeCallBackInside() {
                     let srcPath = getContext() + "/${item.id}.png"
                     let destPath = "${imgRouterFilesDir}/${item.id}.png"
@@ -397,7 +397,7 @@ public func handleZipAssets(lottieData: AnimationData, zipRoute: String): Unit {
 }
 
 // 创建zip和json文件目录
-public func createFilesDir(url: String, context: Option<AbilityContext>): JsonFilesDir {
+public func createFilesDir(url: String, context: Option<LottieContext>): JsonFilesDir {
     let parts: Array<String> = url.split("/")
     let secondLastSegment: String = parts[parts.size - 2]
     let lastSegmentWithExtension: String = parts[parts.size - 1]
@@ -432,7 +432,7 @@ public func createFilesDir(url: String, context: Option<AbilityContext>): JsonFi
 }
 
 // 创建images数据的文件夹
-public func createImageFilesDir(context: Option<AbilityContext>): String {
+public func createImageFilesDir(context: Option<LottieContext>): String {
     let dirImgPath = getContext()
 
     let dirImgPathFirst: String = FileUtils.downloadFolderImage

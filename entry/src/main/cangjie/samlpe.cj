@@ -91,7 +91,7 @@ class LottieSample {
                                         contentMode: "Contain",
                                         path: "data.json", // 路径加载动画只支持raw文件夹下的相对路径
                                         animationData: AnimationData(isNull: true),
-                                        context: globalAbilityContext
+                                        context: LottieContext(globalAbilityContext.getOrThrow())
                                     ))
                                 }
                          }
@@ -136,7 +136,7 @@ class LottieSample {
                                         name: "lf20_sF7uci.json",
                                         contentMode: "Contain",
                                         animationData: AnimationData(isNull: true),
-                                        context: globalAbilityContext
+                                        context: LottieContext(globalAbilityContext.getOrThrow())
                                     ))
                                 }
                             }

@@ -92,6 +92,9 @@ public class RenderConfig {
 
     public var dpr: Float64 = 1.0
 
+    public var width: Int64
+    public var height: Int64
+
     public init(
         clearCanvas!: Bool = true,
         progressiveLoad!: Bool = false,
@@ -101,7 +104,9 @@ public class RenderConfig {
         className!: String = "",
         id!: String = "",
         runExpressions!: Bool = true,
-        dpr!: Float64 = 1.0
+        dpr!: Float64 = 1.0,
+        width!: Int64 = 0,
+        height!: Int64 = 0
     ){
         this.clearCanvas = clearCanvas
         this.progressiveLoad = progressiveLoad
@@ -112,6 +117,9 @@ public class RenderConfig {
         this.id = id
         this.runExpressions = runExpressions
         this.dpr = dpr
+
+        this.width = width
+        this.height = height
     }
 }
 

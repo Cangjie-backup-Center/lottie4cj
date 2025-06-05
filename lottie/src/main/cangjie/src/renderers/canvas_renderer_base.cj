@@ -42,6 +42,9 @@ public abstract class CanvasRendererBase <: BaseRenderer {
             this.renderConfig.className = v.className
             this.renderConfig.id = v.id
             this.renderConfig.dpr = v.dpr
+
+            this.renderConfig.width = v.width
+            this.renderConfig.height = v.height
         }
 
         this.globalData = GlobalData(
@@ -272,7 +275,7 @@ public abstract class CanvasRendererBase <: BaseRenderer {
      * @param height - Type of Int64.
      */
     public func updateContainerSize(): Unit {
-        updateContainerSize(0, 0)
+        updateContainerSize(renderConfig.width, renderConfig.height)
     }
     public func updateContainerSize(width: Int64, height: Int64): Unit {
 

@@ -12,7 +12,7 @@ public class DownLoadSource {
         resultDir: JsonFilesDir,
         errCallBack: (String, Exception) -> Unit,
         cacheFlag: Bool,
-        context: Option<AbilityContext>
+        context: Option<LottieContext>
     ): Unit {
         let flag: Bool = downloadUri.contains(uri)
         if (flag) {
@@ -45,8 +45,8 @@ public class DownLoadSource {
             )
 
             try {
-                let stageContext = getStageContext(context.getOrThrow())
-                let task = create(stageContext, downloadConfig)
+//                let stageContext = getStageContext(context.getOrThrow())
+                let task = create(context.getOrThrow().stageContext, downloadConfig)
                 let downloadPath: String = downloadConfig.saveas ?? ""
 
                 func completeCallBackInside() {
@@ -72,7 +72,7 @@ public class DownLoadSource {
 
     func loadSuccess(destPath: String, uri: String, resultDir: JsonFilesDir, 
         configAnimation: (AnimationData, Bool) -> Unit, 
-        errCallBack: (String, Exception) -> Unit,context: Option<AbilityContext>
+        errCallBack: (String, Exception) -> Unit,context: Option<LottieContext>
     ): Unit {
         if (uri.endsWith(".json") || uri.endsWith(".js")) {
             let lottieData: AnimationData = readJson(uri, destPath)

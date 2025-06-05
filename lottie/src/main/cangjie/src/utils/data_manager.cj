@@ -40,7 +40,7 @@ class WorkerProxy {
 }
 
 public class DataManager {
-    var context:?AbilityContext = Option<AbilityContext>.None
+    var context:?LottieContext = Option<LottieContext>.None
     var _counterId: Int64 = 1
     var processes: HashMap<String, Processes> = HashMap<String, Processes>(24)
     var workerFn: (Data) -> Unit = default_Data_To_AnimationData
@@ -79,7 +79,7 @@ public class DataManager {
         }
     }
 
-    func loadImage(context: Option<AbilityContext>, isNetwork: Bool, jsonData: AnimationData, callback: (AnimationData, Bool) -> Unit, errorCallback: () -> Unit): Unit {
+    func loadImage(context: Option<LottieContext>, isNetwork: Bool, jsonData: AnimationData, callback: (AnimationData, Bool) -> Unit, errorCallback: () -> Unit): Unit {
         // true 优先加载网络资源
         if (isNetwork) {
             try {
@@ -361,7 +361,7 @@ public class DataManager {
     }
 
     /* [7]-解析 json 后封装好的 AnimationData，结果在回调函数 onComplete 参数中。 */
-    public func loadAnimation(context: Option<AbilityContext>, path: String, isNetwork: Bool, onComplete: (AnimationData, Option<Bool>) -> Unit, onError: () -> Unit) {
+    public func loadAnimation(context: Option<LottieContext>, path: String, isNetwork: Bool, onComplete: (AnimationData, Option<Bool>) -> Unit, onError: () -> Unit) {
         this.context = context
         setupWorker()
         let processId: String = createProcess(onComplete, onError)
@@ -396,7 +396,7 @@ public class DataManager {
         ))
     }
 
-    func loadAsset(context: Option<AbilityContext>, path: String, isNetwork: Bool, fullPath: String, callback: (AnimationData, Bool) -> Unit, errorCallback: () -> Unit): Unit {
+    func loadAsset(context: Option<LottieContext>, path: String, isNetwork: Bool, fullPath: String, callback: (AnimationData, Bool) -> Unit, errorCallback: () -> Unit): Unit {
         Timer.once(Duration.Zero, { =>
             let arrayBuffer: Array<Byte> = readFile(context, path)
             var jsonData: AnimationData = AnimationData(isNull: true)
@@ -435,7 +435,7 @@ public class DataManager {
         })
     }
     
-    func readFile(context: Option<AbilityContext>, path: String): Array<Byte> {
+    func readFile(context: Option<LottieContext>, path: String): Array<Byte> {
         var buf: Array<Byte> = Array<Byte>()
         if(path.startsWith("/data/storage/")) {
             buf = FileUtils.readToEnd(path)
@@ -444,15 +444,15 @@ public class DataManager {
         } else if(path.startsWith("file://") || path.startsWith("https:")) {
             /* 通过URL.openStream获取数据 */
         } else {
-            let stageContext = getStageContext(context.getOrThrow())
-            let resMgr = ResourceManager.getResourceManager(stageContext)
+//            let stageContext = getStageContext(context.getOrThrow())
+            let resMgr = ResourceManager.getResourceManager(context.getOrThrow().stageContext)
             buf = resMgr.getRawFileContent(path)
         }
 
         return buf
     }
     
-    func load(context: Option<AbilityContext>, path: String, isNetwork: Bool, fullPath: String, callback: (AnimationData, Bool) -> Unit, errorCallback: () -> Unit): Unit {
+    func load(context: Option<LottieContext>, path: String, isNetwork: Bool, fullPath: String, callback: (AnimationData, Bool) -> Unit, errorCallback: () -> Unit): Unit {
         this.loadAsset(context, path, isNetwork, fullPath, callback, errorCallback)
     }
 
